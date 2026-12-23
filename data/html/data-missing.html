@@ -1482,29 +1482,52 @@
                                 });
                             }
 
-                            // Christmas sound effect (Web Audio API Jingle Bells)
+                            // Christmas sound effect (Web Audio API Jingle Bells - continuous loop)
                             const xmasBtn = document.getElementById('xmasToggleBtn');
                             if (xmasBtn) {
-                                xmasBtn.addEventListener('click', function() {
+                                let xmasAudioTimer = null;
+                                let xmasCtx = null;
+                                const playJingle = () => {
                                     if (!xmasBtn.classList.contains('active')) return;
                                     try {
-                                        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                                        if (!xmasCtx) xmasCtx = new (window.AudioContext || window.webkitAudioContext)();
+                                        if (xmasCtx.state === 'suspended') xmasCtx.resume();
                                         const notes = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25];
-                                        const times = [0, 0.2, 0.4, 0.7, 0.9, 1.1, 1.4, 1.6, 1.8, 2.0, 2.2];
+                                        const times = [0, 0.22, 0.44, 0.75, 0.97, 1.19, 1.5, 1.72, 1.94, 2.16, 2.38];
                                         notes.forEach((freq, i) => {
-                                            const osc = ctx.createOscillator();
-                                            const gain = ctx.createGain();
+                                            const osc = xmasCtx.createOscillator();
+                                            const gain = xmasCtx.createGain();
                                             osc.type = 'sine';
                                             osc.frequency.value = freq;
-                                            gain.gain.setValueAtTime(0.08, ctx.currentTime + times[i]);
-                                            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + times[i] + 0.18);
+                                            gain.gain.setValueAtTime(0.07, xmasCtx.currentTime + times[i]);
+                                            gain.gain.exponentialRampToValueAtTime(0.001, xmasCtx.currentTime + times[i] + 0.2);
                                             osc.connect(gain);
-                                            gain.connect(ctx.destination);
-                                            osc.start(ctx.currentTime + times[i]);
-                                            osc.stop(ctx.currentTime + times[i] + 0.19);
+                                            gain.connect(xmasCtx.destination);
+                                            osc.start(xmasCtx.currentTime + times[i]);
+                                            osc.stop(xmasCtx.currentTime + times[i] + 0.21);
                                         });
                                     } catch (e) {}
+                                };
+                                const startXmasLoop = () => {
+                                    if (xmasAudioTimer) clearInterval(xmasAudioTimer);
+                                    playJingle();
+                                    xmasAudioTimer = setInterval(playJingle, 3200);
+                                };
+                                const stopXmasLoop = () => {
+                                    if (xmasAudioTimer) { clearInterval(xmasAudioTimer); xmasAudioTimer = null; }
+                                };
+                                xmasBtn.addEventListener('click', function() {
+                                    if (xmasBtn.classList.contains('active')) startXmasLoop();
+                                    else stopXmasLoop();
                                 });
+                                // Auto-start on first user interaction if active
+                                const unlockAudio = () => {
+                                    if (xmasBtn.classList.contains('active') && !xmasAudioTimer) startXmasLoop();
+                                    document.removeEventListener('click', unlockAudio);
+                                    document.removeEventListener('keydown', unlockAudio);
+                                };
+                                document.addEventListener('click', unlockAudio);
+                                document.addEventListener('keydown', unlockAudio);
                             }
                         });
                     </script>

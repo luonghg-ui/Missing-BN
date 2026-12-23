@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="vi" class="light">
 
 <head>
@@ -9,7 +9,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
     <script src="https://unpkg.com/lucide@latest"></script>
-    <script src="settings.js"></script>
+    
     <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
     <link rel="icon" type="image/png" href="data:image/png;base64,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">
     <style>
@@ -1137,8 +1137,19 @@
             color: #e8ebf4 !important;
             background: transparent !important;
         }
+        .table-custom tbody tr:hover,
         .table-custom tbody tr:hover td {
-            background: rgba(255,255,255,0.03) !important;
+            background: rgba(255,255,255,0.04) !important;
+        }
+        .table-custom td,
+        .table-custom td div,
+        .table-custom td span,
+        .table-custom td a {
+            color: #e8ebf4 !important;
+        }
+        .table-custom td:last-child button {
+            white-space: nowrap !important;
+            min-width: 76px !important;
         }
         .pagination-container {
             background: #131929 !important;
@@ -1153,6 +1164,113 @@
         .pagination-buttons button.active {
             border: 0 !important;
             background: #5b4ce6 !important;
+            color: #ffffff !important;
+        }
+
+        /* ===== LIGHT MODE OVERRIDE (html.light-ui) ===== */
+        html.light-ui body {
+            background-color: #f4f2fc !important;
+            background-image:
+                radial-gradient(ellipse 900px 480px at 90% 0%, rgba(167,139,250,0.22), transparent 70%),
+                radial-gradient(ellipse 700px 420px at 0% 25%, rgba(147,197,253,0.18), transparent 70%) !important;
+            color: #1e293b !important;
+        }
+        html.light-ui .top-navbar {
+            background: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+        html.light-ui .top-navbar-brand { color: #0f172a !important; }
+        html.light-ui .top-nav-link { color: #475569 !important; }
+        html.light-ui .top-nav-link:hover { color: #0f172a !important; background: #f1f5f9 !important; }
+        html.light-ui .top-nav-link.active { background: #ede9fe !important; color: #6d28d9 !important; }
+        html.light-ui .top-nav-status { color: #059669 !important; }
+        html.light-ui .top-nav-tools { border-left-color: #e2e8f0 !important; }
+        html.light-ui .top-nav-tools .action-icon-btn { color: #475569 !important; }
+        html.light-ui .top-nav-tools .action-icon-btn:hover { background: #f1f5f9 !important; }
+        html.light-ui .header-title-section h1 { color: #0f172a !important; }
+        html.light-ui .header-subtitle-section { color: #64748b !important; }
+        html.light-ui .btn-excel {
+            background: #ecfdf5 !important;
+            border-color: #6ee7b7 !important;
+            color: #047857 !important;
+        }
+        html.light-ui .btn-refresh-accent { background: #6d28d9 !important; }
+        html.light-ui .summary-main-card {
+            background: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 8px 24px rgba(15,23,42,0.06) !important;
+        }
+        html.light-ui .donut-inner-dark { background: #ffffff !important; }
+        html.light-ui .donut-inner-val { color: #0f172a !important; }
+        html.light-ui .donut-inner-lbl { color: #64748b !important; }
+        html.light-ui .sub-kpi-missing {
+            background: #fff7ed !important;
+            border-color: #fed7aa !important;
+        }
+        html.light-ui .sub-kpi-missing > div:first-child { color: #9a3412 !important; }
+        html.light-ui #statMissing { color: #c2410c !important; }
+        html.light-ui #statMissingSub { background: #ffedd5 !important; color: #9a3412 !important; }
+        html.light-ui .sub-kpi-matched {
+            background: #ecfdf5 !important;
+            border-color: #a7f3d0 !important;
+        }
+        html.light-ui .sub-kpi-matched > div:first-child { color: #065f46 !important; }
+        html.light-ui #statMatched { color: #047857 !important; }
+        html.light-ui #statMatchedSub { background: #d1fae5 !important; color: #065f46 !important; }
+        html.light-ui .sub-kpi-notout {
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe) !important;
+            border-color: #ddd6fe !important;
+            box-shadow: 0 8px 24px rgba(15,23,42,0.06) !important;
+        }
+        html.light-ui .sub-kpi-notout > div:first-child { color: #5b21b6 !important; }
+        html.light-ui #statNotOut { color: #0f172a !important; }
+        html.light-ui #statNotOutSub { background: #ddd6fe !important; color: #5b21b6 !important; }
+        html.light-ui .table-section-dark {
+            background: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 4px 16px rgba(15,23,42,0.04) !important;
+        }
+        html.light-ui .seg-tabs { background: #f1f5f9 !important; }
+        html.light-ui .seg-tab-btn { color: #64748b !important; }
+        html.light-ui .seg-tab-btn.active { background: #ffffff !important; color: #5b21b6 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        html.light-ui .search-input-dark {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        html.light-ui .table-custom { background: #ffffff !important; }
+        html.light-ui .table-custom thead tr,
+        html.light-ui .table-custom th {
+            background: #f8fafc !important;
+            color: #64748b !important;
+            border-bottom-color: #e2e8f0 !important;
+        }
+        html.light-ui .table-custom td,
+        html.light-ui .table-custom td div,
+        html.light-ui .table-custom td span,
+        html.light-ui .table-custom td a {
+            color: #1e293b !important;
+            border-top-color: #f1f5f9 !important;
+        }
+        html.light-ui .table-custom tbody tr:hover,
+        html.light-ui .table-custom tbody tr:hover td {
+            background: #f8fafc !important;
+        }
+        html.light-ui .table-custom td:last-child button {
+            border-color: #cbd5e1 !important;
+            color: #334155 !important;
+        }
+        html.light-ui .pagination-container {
+            background: #ffffff !important;
+            border-top-color: #e2e8f0 !important;
+            color: #64748b !important;
+        }
+        html.light-ui .pagination-buttons button {
+            border-color: #e2e8f0 !important;
+            color: #334155 !important;
+        }
+        html.light-ui .pagination-buttons button.active {
+            background: #6d28d9 !important;
             color: #ffffff !important;
         }
     </style>
@@ -1172,7 +1290,7 @@
             <a href="data/html/report-missing.html" class="top-nav-link">Báo cáo</a>
             <a href="data/html/doisoat.html" class="top-nav-link">Đối soát</a>
             <a href="data/html/candate.html" class="top-nav-link">Cảnh báo</a>
-            <a href="#" class="top-nav-link" id="tokenBtn" onclick="openSettingsModal()">Cài đặt</a>
+            <a href="#" class="top-nav-link" id="tokenBtn">Cài đặt</a>
             <div class="top-nav-status">
                 <span>●</span>
                 <span id="syncStatusText">Đang trực tuyến</span>
@@ -1299,6 +1417,119 @@
                                 sel.dispatchEvent(new Event('change', { bubbles: true }));
                             }
                         }
+                        // Sync tab counts & style table rows to match dark-mode progress bar & "Tải lên" button
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const syncCounts = () => {
+                                const total = document.getElementById('statTotalSKU')?.textContent?.trim();
+                                const missing = document.getElementById('statMissing')?.textContent?.trim();
+                                const matched = document.getElementById('statMatched')?.textContent?.trim();
+                                const tabs = document.querySelectorAll('.seg-tab-btn');
+                                if (tabs[0] && total && total !== '—') tabs[0].textContent = 'Tất cả ' + total;
+                                if (tabs[1] && missing && missing !== '—') tabs[1].textContent = 'Thiếu ' + missing;
+                                if (tabs[2] && matched && matched !== '—') tabs[2].textContent = 'Khớp ' + matched;
+                            };
+                            const styleRows = () => {
+                                syncCounts();
+                                const tb = document.getElementById('tableBody');
+                                if (!tb) return;
+                                tb.querySelectorAll('tr').forEach(tr => {
+                                    const tds = tr.querySelectorAll('td');
+                                    if (tds.length < 7) return;
+                                    // Product name color
+                                    tds[2].querySelectorAll('div, span').forEach((el, idx) => {
+                                        if (idx === 0) el.style.color = '#e8ebf4';
+                                    });
+                                    // Column 4 (index 4): Đã kiểm -> Progress bar
+                                    if (!tds[4].dataset.styled) {
+                                        const need = parseInt(tds[3]?.textContent?.trim() || '0', 10) || 0;
+                                        const done = parseInt(tds[4]?.textContent?.trim() || '0', 10) || 0;
+                                        const pct = need > 0 ? Math.min(100, Math.round((done / need) * 100)) : 0;
+                                        tds[4].dataset.styled = '1';
+                                        tds[4].innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;height:6px;border-radius:3px;background:#2a3350;overflow:hidden;"><div style="width:${pct}%;height:100%;background:#34d399;border-radius:3px;"></div></div><span style="font-size:12px;color:#a3acc4;">${done}/${need}</span></div>`;
+                                    }
+                                    // Column 5 (index 5): Chưa kiểm -> bold orange number
+                                    if (!tds[5].dataset.styled) {
+                                        tds[5].dataset.styled = '1';
+                                        const raw = tds[5].textContent.trim().replace(/^-/, '');
+                                        tds[5].innerHTML = `<span style="font-size:16px;font-weight:700;color:#fb923c;">${raw}</span>`;
+                                        tds[5].style.textAlign = 'right';
+                                    }
+                                    // Column 6 (index 6): Thao tác -> "Tải lên" button
+                                    const btn = tds[6].querySelector('button');
+                                    if (btn && !btn.dataset.styled) {
+                                        btn.dataset.styled = '1';
+                                        btn.textContent = 'Tải lên';
+                                        btn.style.cssText = 'min-width:76px;height:36px;padding:0 14px;border-radius:8px;border:1px solid #353a78;background:transparent;color:#c7d2fe;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;';
+                                    }
+                                });
+                            };
+                            const tb = document.getElementById('tableBody');
+                            if (tb) {
+                                new MutationObserver(styleRows).observe(tb, { childList: true });
+                            }
+                            styleRows();
+                            setInterval(styleRows, 800);
+
+                            // Theme toggle (Dark <-> Light)
+                            const themeBtn = document.getElementById('themeToggle');
+                            if (localStorage.getItem('ui_theme_mode') === 'light') {
+                                document.documentElement.classList.add('light-ui');
+                            }
+                            if (themeBtn) {
+                                themeBtn.addEventListener('click', function() {
+                                    const isLight = document.documentElement.classList.toggle('light-ui');
+                                    localStorage.setItem('ui_theme_mode', isLight ? 'light' : 'dark');
+                                });
+                            }
+
+                            // Christmas sound effect (Web Audio API Jingle Bells - continuous loop)
+                            const xmasBtn = document.getElementById('xmasToggleBtn');
+                            if (xmasBtn) {
+                                let xmasAudioTimer = null;
+                                let xmasCtx = null;
+                                const playJingle = () => {
+                                    if (!xmasBtn.classList.contains('active')) return;
+                                    try {
+                                        if (!xmasCtx) xmasCtx = new (window.AudioContext || window.webkitAudioContext)();
+                                        if (xmasCtx.state === 'suspended') xmasCtx.resume();
+                                        const notes = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25];
+                                        const times = [0, 0.22, 0.44, 0.75, 0.97, 1.19, 1.5, 1.72, 1.94, 2.16, 2.38];
+                                        notes.forEach((freq, i) => {
+                                            const osc = xmasCtx.createOscillator();
+                                            const gain = xmasCtx.createGain();
+                                            osc.type = 'sine';
+                                            osc.frequency.value = freq;
+                                            gain.gain.setValueAtTime(0.07, xmasCtx.currentTime + times[i]);
+                                            gain.gain.exponentialRampToValueAtTime(0.001, xmasCtx.currentTime + times[i] + 0.2);
+                                            osc.connect(gain);
+                                            gain.connect(xmasCtx.destination);
+                                            osc.start(xmasCtx.currentTime + times[i]);
+                                            osc.stop(xmasCtx.currentTime + times[i] + 0.21);
+                                        });
+                                    } catch (e) {}
+                                };
+                                const startXmasLoop = () => {
+                                    if (xmasAudioTimer) clearInterval(xmasAudioTimer);
+                                    playJingle();
+                                    xmasAudioTimer = setInterval(playJingle, 3200);
+                                };
+                                const stopXmasLoop = () => {
+                                    if (xmasAudioTimer) { clearInterval(xmasAudioTimer); xmasAudioTimer = null; }
+                                };
+                                xmasBtn.addEventListener('click', function() {
+                                    if (xmasBtn.classList.contains('active')) startXmasLoop();
+                                    else stopXmasLoop();
+                                });
+                                // Auto-start on first user interaction if active
+                                const unlockAudio = () => {
+                                    if (xmasBtn.classList.contains('active') && !xmasAudioTimer) startXmasLoop();
+                                    document.removeEventListener('click', unlockAudio);
+                                    document.removeEventListener('keydown', unlockAudio);
+                                };
+                                document.addEventListener('click', unlockAudio);
+                                document.addEventListener('keydown', unlockAudio);
+                            }
+                        });
                     </script>
                     <div style="overflow-x: auto; max-height: 60vh;">
                         <table class="table-custom" id="dataTable">
@@ -1308,8 +1539,8 @@
                                     <th style="width: 68px; text-align: center;"></th>
                                     <th data-col="name" id="thName">SẢN PHẨM / SKU <i class='bx bx-sort-alt-2'></i></th>
                                     <th data-col="sys" id="thSys">CẦN KIỂM <i class='bx bx-sort-alt-2'></i></th>
-                                    <th data-col="act" id="thAct">ĐÃ KIỂM <i class='bx bx-sort-alt-2'></i></th>
-                                    <th data-col="gap" id="thGap">CHƯA KIỂM <i class='bx bx-sort-alt-2'></i></th>
+                                    <th data-col="act" id="thAct" style="width: 190px;">Tiến độ đã kiểm</th>
+                                    <th data-col="gap" id="thGap" style="text-align: right;">Chưa kiểm ↓</th>
                                     <th style="text-align: center; width: 100px;">THAO TÁC</th>
                                 </tr>
                             </thead>
@@ -1379,3 +1610,4 @@
 </body>
 
 </html>
+

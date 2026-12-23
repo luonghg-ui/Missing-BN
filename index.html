@@ -1482,26 +1482,52 @@
                                 });
                             }
 
-                            // Christmas sound effect (Web Audio API Jingle Bells - continuous loop)
+                            // Christmas playlist (4 upbeat, gentle instrumental melodies for kids - continuous)
                             const xmasBtn = document.getElementById('xmasToggleBtn');
                             if (xmasBtn) {
                                 let xmasAudioTimer = null;
                                 let xmasCtx = null;
-                                const playJingle = () => {
+                                let songIdx = 0;
+                                const songs = [
+                                    // 1. We Wish You a Merry Christmas
+                                    { dur: 4700, notes: [
+                                        [523.25,0.00,0.22],[698.46,0.24,0.22],[698.46,0.48,0.12],[783.99,0.62,0.12],
+                                        [698.46,0.76,0.12],[659.25,0.90,0.12],[587.33,1.04,0.22],[587.33,1.28,0.22],
+                                        [587.33,1.52,0.22],[783.99,1.76,0.22],[783.99,2.00,0.12],[880.00,2.14,0.12],
+                                        [783.99,2.28,0.12],[698.46,2.42,0.12],[659.25,2.56,0.22],[523.25,2.80,0.22],
+                                        [523.25,3.04,0.22],[880.00,3.28,0.22],[880.00,3.52,0.12],[987.77,3.66,0.12],
+                                        [880.00,3.80,0.12],[783.99,3.94,0.12],[698.46,4.08,0.22],[587.33,4.32,0.22]
+                                    ]},
+                                    // 2. Jingle Bells
+                                    { dur: 4200, notes: [
+                                        [659.25,0.00,0.18],[659.25,0.22,0.18],[659.25,0.44,0.36],
+                                        [659.25,0.88,0.18],[659.25,1.10,0.18],[659.25,1.32,0.36],
+                                        [659.25,1.76,0.18],[783.99,1.98,0.18],[523.25,2.20,0.24],[587.33,2.48,0.14],[659.25,2.66,0.45],
+                                        [698.46,3.18,0.18],[698.46,3.38,0.18],[698.46,3.58,0.20],[659.25,3.82,0.24]
+                                    ]},
+                                    // 3. Twinkle Twinkle Little Star
+                                    { dur: 4000, notes: [
+                                        [523.25,0.00,0.22],[523.25,0.26,0.22],[783.99,0.52,0.22],[783.99,0.78,0.22],
+                                        [880.00,1.04,0.22],[880.00,1.30,0.22],[783.99,1.56,0.42],
+                                        [698.46,2.08,0.22],[698.46,2.34,0.22],[659.25,2.60,0.22],[659.25,2.86,0.22],
+                                        [587.33,3.12,0.22],[587.33,3.38,0.22],[523.25,3.64,0.34]
+                                    ]},
+                                    // 4. Deck the Halls
+                                    { dur: 4200, notes: [
+                                        [783.99,0.00,0.24],[698.46,0.28,0.14],[659.25,0.46,0.20],[587.33,0.70,0.20],
+                                        [523.25,0.94,0.20],[587.33,1.18,0.20],[659.25,1.42,0.20],[523.25,1.66,0.20],
+                                        [587.33,1.90,0.14],[659.25,2.08,0.14],[698.46,2.26,0.14],[587.33,2.44,0.14],
+                                        [659.25,2.62,0.24],[587.33,2.90,0.14],[523.25,3.08,0.20],[493.88,3.32,0.20],[523.25,3.56,0.40]
+                                    ]}
+                                ];
+                                const playNextSong = () => {
                                     if (!xmasBtn.classList.contains('active')) return;
                                     try {
                                         if (!xmasCtx) xmasCtx = new (window.AudioContext || window.webkitAudioContext)();
                                         if (xmasCtx.state === 'suspended') xmasCtx.resume();
-                                        // Upbeat, gentle xylophone/music-box melody for kids (We Wish You a Merry Christmas)
-                                        const melody = [
-                                            [523.25, 0.00, 0.22], [698.46, 0.24, 0.22], [698.46, 0.48, 0.12], [783.99, 0.62, 0.12],
-                                            [698.46, 0.76, 0.12], [659.25, 0.90, 0.12], [587.33, 1.04, 0.22], [587.33, 1.28, 0.22],
-                                            [587.33, 1.52, 0.22], [783.99, 1.76, 0.22], [783.99, 2.00, 0.12], [880.00, 2.14, 0.12],
-                                            [783.99, 2.28, 0.12], [698.46, 2.42, 0.12], [659.25, 2.56, 0.22], [523.25, 2.80, 0.22],
-                                            [523.25, 3.04, 0.22], [880.00, 3.28, 0.22], [880.00, 3.52, 0.12], [987.77, 3.66, 0.12],
-                                            [880.00, 3.80, 0.12], [783.99, 3.94, 0.12], [698.46, 4.08, 0.22], [587.33, 4.32, 0.22]
-                                        ];
-                                        melody.forEach(([freq, t, dur]) => {
+                                        const song = songs[songIdx % songs.length];
+                                        songIdx++;
+                                        song.notes.forEach(([freq, t, dur]) => {
                                             const osc = xmasCtx.createOscillator();
                                             const gain = xmasCtx.createGain();
                                             osc.type = 'triangle';
@@ -1513,15 +1539,15 @@
                                             osc.start(xmasCtx.currentTime + t);
                                             osc.stop(xmasCtx.currentTime + t + dur + 0.02);
                                         });
+                                        xmasAudioTimer = setTimeout(playNextSong, song.dur);
                                     } catch (e) {}
                                 };
                                 const startXmasLoop = () => {
-                                    if (xmasAudioTimer) clearInterval(xmasAudioTimer);
-                                    playJingle();
-                                    xmasAudioTimer = setInterval(playJingle, 4800);
+                                    if (xmasAudioTimer) clearTimeout(xmasAudioTimer);
+                                    playNextSong();
                                 };
                                 const stopXmasLoop = () => {
-                                    if (xmasAudioTimer) { clearInterval(xmasAudioTimer); xmasAudioTimer = null; }
+                                    if (xmasAudioTimer) { clearTimeout(xmasAudioTimer); xmasAudioTimer = null; }
                                 };
                                 xmasBtn.addEventListener('click', function() {
                                     if (xmasBtn.classList.contains('active')) startXmasLoop();

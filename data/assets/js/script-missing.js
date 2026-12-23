@@ -1368,14 +1368,13 @@ async function handleSync() {
             body: JSON.stringify({ token: SYNC_CONFIG.SESSION_TOKEN })
         });
 
-        showStatus('Đang chờ hệ thống ghi dữ liệu vào Sheet (khoảng 15s)...', 'loading');
+        showStatus('Đang chờ hệ thống ghi dữ liệu vào Sheet (khoảng 3s)...', 'loading');
         
         setTimeout(() => {
             showStatus('✅ Yêu cầu đồng bộ đã được gửi!', 'success');
-            alert('Yêu cầu đồng bộ đã được gửi! Bạn hãy kiểm tra Google Sheet sau ít giây.');
             setSyncState(false);
             if (typeof fetchInventoryData === 'function') fetchInventoryData();
-        }, 15000);
+        }, 3000);
 
     } catch (error) {
         console.error('SYNC ERROR:', error);

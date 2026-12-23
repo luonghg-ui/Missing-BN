@@ -840,85 +840,485 @@
             .stat-card-chart { width: 88px; height: 36px; }
         }
     </style>
+    <style id="dark-ui-override">
+        body {
+            background-color: #0b0f1a !important;
+            background-image:
+                radial-gradient(ellipse 900px 480px at 90% 0%, rgba(124,92,246,0.28), transparent 70%),
+                radial-gradient(ellipse 700px 420px at 0% 25%, rgba(45,140,220,0.18), transparent 70%),
+                radial-gradient(ellipse 900px 500px at 60% 100%, rgba(91,76,230,0.16), transparent 70%) !important;
+            color: #e8ebf4 !important;
+            display: block !important;
+        }
+        .app-container {
+            display: flex !important;
+            flex-direction: column !important;
+            width: 100% !important;
+            min-height: 100vh !important;
+            position: relative !important;
+            isolation: isolate !important;
+        }
+        .top-navbar {
+            box-sizing: border-box;
+            padding: 10px 32px;
+            background: #101524;
+            border-bottom: 1px solid #222a40;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 4px;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+        .top-navbar-brand {
+            font-size: 18px;
+            font-weight: 700;
+            color: #e8ebf4;
+            margin-right: 24px;
+        }
+        .top-nav-link {
+            padding: 10px 14px;
+            border-radius: 8px;
+            color: #a3acc4;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.15s ease;
+        }
+        .top-nav-link:hover {
+            color: #ffffff;
+            background: rgba(255,255,255,0.05);
+        }
+        .top-nav-link.active {
+            background: #232a52;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .top-nav-status {
+            margin-left: auto;
+            padding: 0 12px;
+            color: #4ade80;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .top-nav-tools {
+            display: flex;
+            gap: 4px;
+            padding-left: 12px;
+            border-left: 1px solid #303a58;
+        }
+        .top-nav-tools .action-icon-btn {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: 0;
+            border-radius: 8px;
+            background: transparent;
+            color: #c7d2fe;
+            cursor: pointer;
+        }
+        .top-nav-tools .action-icon-btn:hover {
+            background: rgba(255,255,255,0.08);
+        }
+        .main-wrapper {
+            flex: 1;
+            min-width: 0;
+            box-sizing: border-box;
+            padding: 28px 32px !important;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            background: transparent !important;
+        }
+        .content-layer {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            max-width: 100%;
+        }
+        .header-top {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 0 !important;
+        }
+        .header-title-section h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 700;
+            color: #e8ebf4;
+        }
+        .header-subtitle-section {
+            margin-top: 4px;
+            color: #a3acc4;
+            font-size: 14px;
+        }
+        .btn-excel {
+            height: 42px;
+            padding: 0 18px;
+            border-radius: 8px;
+            border: 1px solid #1f7a5a !important;
+            background: #10291f !important;
+            color: #6ee7b7 !important;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .btn-refresh-accent {
+            height: 42px;
+            padding: 0 18px;
+            border-radius: 8px;
+            border: 0 !important;
+            background: #5b4ce6 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        .summary-grid-dark {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .summary-main-card {
+            flex: 3 1 560px;
+            box-sizing: border-box;
+            background: #131929;
+            border: 1px solid #2a3350;
+            border-radius: 18px;
+            padding: 18px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: stretch;
+            gap: 16px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+        }
+        .donut-ring-dark {
+            flex: none;
+            align-self: center;
+            width: 124px;
+            height: 124px;
+            border-radius: 50%;
+            background: conic-gradient(#fb923c 0 27%, #34d399 27% 99.8%, #94a3b8 99.8% 100%);
+            display: grid;
+            place-items: center;
+            cursor: pointer;
+        }
+        .donut-inner-dark {
+            width: 98px;
+            height: 98px;
+            border-radius: 50%;
+            background: #131929;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        .donut-inner-val {
+            font-size: 30px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #e8ebf4;
+        }
+        .donut-inner-lbl {
+            font-size: 12px;
+            color: #a3acc4;
+        }
+        .sub-kpi-missing {
+            flex: 1 1 180px;
+            border-radius: 14px;
+            padding: 16px 20px;
+            background: #2a1c17;
+            border: 1px solid #7c4a24;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .sub-kpi-matched {
+            flex: 1 1 180px;
+            border-radius: 14px;
+            padding: 16px 20px;
+            background: #10261f;
+            border: 1px solid #1f6b50;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+        }
+        .sub-kpi-notout {
+            flex: 1 1 240px;
+            box-sizing: border-box;
+            background: linear-gradient(135deg, #2a2266, #1a1c3a);
+            border: 1px solid #4c46a8;
+            border-radius: 18px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+            cursor: pointer;
+        }
+        .table-section-dark {
+            background: #131929;
+            border: 1px solid #222a40;
+            border-radius: 14px;
+            overflow: hidden;
+        }
+        .toolbar-dark {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px 20px;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .seg-tabs {
+            display: flex;
+            gap: 4px;
+            padding: 4px;
+            background: #0b0f1a;
+            border-radius: 10px;
+        }
+        .seg-tab-btn {
+            min-height: 40px;
+            padding: 0 16px;
+            border: 0;
+            border-radius: 7px;
+            background: transparent;
+            color: #a3acc4;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .seg-tab-btn.active {
+            background: #2b3360;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .search-input-dark {
+            flex: 0 1 340px;
+            min-width: 220px;
+            height: 42px;
+            box-sizing: border-box;
+            padding: 0 14px;
+            background: #0b0f1a !important;
+            border: 1px solid #303a58 !important;
+            border-radius: 8px !important;
+            color: #e8ebf4 !important;
+            font-size: 14px;
+        }
+        .table-custom {
+            width: 100%;
+            border-collapse: collapse;
+            background: #131929 !important;
+        }
+        .table-custom thead tr {
+            background: #192036 !important;
+            color: #a3acc4 !important;
+        }
+        .table-custom th {
+            background: #192036 !important;
+            color: #a3acc4 !important;
+            font-size: 12px !important;
+            border-bottom: 1px solid #222a40 !important;
+        }
+        .table-custom td {
+            border-top: 1px solid #222a40 !important;
+            color: #e8ebf4 !important;
+            background: transparent !important;
+        }
+        .table-custom tbody tr:hover,
+        .table-custom tbody tr:hover td {
+            background: rgba(255,255,255,0.04) !important;
+        }
+        .table-custom td,
+        .table-custom td div,
+        .table-custom td span,
+        .table-custom td a {
+            color: #e8ebf4 !important;
+        }
+        .table-custom td:last-child button {
+            white-space: nowrap !important;
+            min-width: 76px !important;
+        }
+        .pagination-container {
+            background: #131929 !important;
+            border-top: 1px solid #222a40 !important;
+            color: #a3acc4 !important;
+        }
+        .pagination-buttons button {
+            border: 1px solid #303a58 !important;
+            background: transparent !important;
+            color: #e8ebf4 !important;
+        }
+        .pagination-buttons button.active {
+            border: 0 !important;
+            background: #5b4ce6 !important;
+            color: #ffffff !important;
+        }
+
+        /* ===== LIGHT MODE OVERRIDE (html.light-ui) ===== */
+        html.light-ui body {
+            background-color: #f4f2fc !important;
+            background-image:
+                radial-gradient(ellipse 900px 480px at 90% 0%, rgba(167,139,250,0.22), transparent 70%),
+                radial-gradient(ellipse 700px 420px at 0% 25%, rgba(147,197,253,0.18), transparent 70%) !important;
+            color: #1e293b !important;
+        }
+        html.light-ui .top-navbar {
+            background: #ffffff !important;
+            border-bottom: 1px solid #e2e8f0 !important;
+        }
+        html.light-ui .top-navbar-brand { color: #0f172a !important; }
+        html.light-ui .top-nav-link { color: #475569 !important; }
+        html.light-ui .top-nav-link:hover { color: #0f172a !important; background: #f1f5f9 !important; }
+        html.light-ui .top-nav-link.active { background: #ede9fe !important; color: #6d28d9 !important; }
+        html.light-ui .top-nav-status { color: #059669 !important; }
+        html.light-ui .top-nav-tools { border-left-color: #e2e8f0 !important; }
+        html.light-ui .top-nav-tools .action-icon-btn { color: #475569 !important; }
+        html.light-ui .top-nav-tools .action-icon-btn:hover { background: #f1f5f9 !important; }
+        html.light-ui .header-title-section h1 { color: #0f172a !important; }
+        html.light-ui .header-subtitle-section { color: #64748b !important; }
+        html.light-ui .btn-excel {
+            background: #ecfdf5 !important;
+            border-color: #6ee7b7 !important;
+            color: #047857 !important;
+        }
+        html.light-ui .btn-refresh-accent { background: #6d28d9 !important; }
+        html.light-ui .summary-main-card {
+            background: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 8px 24px rgba(15,23,42,0.06) !important;
+        }
+        html.light-ui .donut-inner-dark { background: #ffffff !important; }
+        html.light-ui .donut-inner-val { color: #0f172a !important; }
+        html.light-ui .donut-inner-lbl { color: #64748b !important; }
+        html.light-ui .sub-kpi-missing {
+            background: #fff7ed !important;
+            border-color: #fed7aa !important;
+        }
+        html.light-ui .sub-kpi-missing > div:first-child { color: #9a3412 !important; }
+        html.light-ui #statMissing { color: #c2410c !important; }
+        html.light-ui #statMissingSub { background: #ffedd5 !important; color: #9a3412 !important; }
+        html.light-ui .sub-kpi-matched {
+            background: #ecfdf5 !important;
+            border-color: #a7f3d0 !important;
+        }
+        html.light-ui .sub-kpi-matched > div:first-child { color: #065f46 !important; }
+        html.light-ui #statMatched { color: #047857 !important; }
+        html.light-ui #statMatchedSub { background: #d1fae5 !important; color: #065f46 !important; }
+        html.light-ui .sub-kpi-notout {
+            background: linear-gradient(135deg, #f5f3ff, #ede9fe) !important;
+            border-color: #ddd6fe !important;
+            box-shadow: 0 8px 24px rgba(15,23,42,0.06) !important;
+        }
+        html.light-ui .sub-kpi-notout > div:first-child { color: #5b21b6 !important; }
+        html.light-ui #statNotOut { color: #0f172a !important; }
+        html.light-ui #statNotOutSub { background: #ddd6fe !important; color: #5b21b6 !important; }
+        html.light-ui .table-section-dark {
+            background: #ffffff !important;
+            border-color: #e2e8f0 !important;
+            box-shadow: 0 4px 16px rgba(15,23,42,0.04) !important;
+        }
+        html.light-ui .seg-tabs { background: #f1f5f9 !important; }
+        html.light-ui .seg-tab-btn { color: #64748b !important; }
+        html.light-ui .seg-tab-btn.active { background: #ffffff !important; color: #5b21b6 !important; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+        html.light-ui .search-input-dark {
+            background: #f8fafc !important;
+            border-color: #cbd5e1 !important;
+            color: #0f172a !important;
+        }
+        html.light-ui .table-custom { background: #ffffff !important; }
+        html.light-ui .table-custom thead tr,
+        html.light-ui .table-custom th {
+            background: #f8fafc !important;
+            color: #64748b !important;
+            border-bottom-color: #e2e8f0 !important;
+        }
+        html.light-ui .table-custom td,
+        html.light-ui .table-custom td div,
+        html.light-ui .table-custom td span,
+        html.light-ui .table-custom td a {
+            color: #1e293b !important;
+            border-top-color: #f1f5f9 !important;
+        }
+        html.light-ui .table-custom tbody tr:hover,
+        html.light-ui .table-custom tbody tr:hover td {
+            background: #f8fafc !important;
+        }
+        html.light-ui .table-custom td:last-child button {
+            border-color: #cbd5e1 !important;
+            color: #334155 !important;
+        }
+        html.light-ui .pagination-container {
+            background: #ffffff !important;
+            border-top-color: #e2e8f0 !important;
+            color: #64748b !important;
+        }
+        html.light-ui .pagination-buttons button {
+            border-color: #e2e8f0 !important;
+            color: #334155 !important;
+        }
+        html.light-ui .pagination-buttons button.active {
+            background: #6d28d9 !important;
+            color: #ffffff !important;
+        }
+    </style>
 </head>
 
 <body>
     <div class="app-container">
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <div class="sidebar-logo-section" style="display:flex; flex-direction:column; align-items:center;">
-                <div class="sidebar-brand">
-                    <i data-lucide="box"></i>
-                </div>
+        <svg aria-hidden="true" viewBox="0 0 1440 320" preserveAspectRatio="none" style="position: fixed; left: 0; top: 0; width: 100%; height: 320px; z-index: -1; pointer-events: none;">
+            <path d="M0 190C260 120 470 260 760 190S1200 40 1440 110V0H0Z" fill="#8b7cf6" fill-opacity="0.09"></path>
+            <path d="M0 250C300 180 560 300 860 220S1240 110 1440 190" fill="none" stroke="#8b7cf6" stroke-opacity="0.25" stroke-width="1.5"></path>
+        </svg>
+
+        <!-- Top Horizontal Navbar -->
+        <nav class="top-navbar" aria-label="Menu chính">
+            <div class="top-navbar-brand">Kho dữ liệu</div>
+            <a href="data-missing.html" class="top-nav-link active" aria-current="page">Tổng quan</a>
+            <a href="report-missing.html" class="top-nav-link">Báo cáo</a>
+            <a href="doisoat.html" class="top-nav-link">Đối soát</a>
+            <a href="candate.html" class="top-nav-link">Cảnh báo</a>
+            <a href="#" class="top-nav-link" id="tokenBtn">Cài đặt</a>
+            <div class="top-nav-status">
+                <span>●</span>
+                <span id="syncStatusText">Đang trực tuyến</span>
             </div>
-            <nav class="sidebar-nav">
-                <a href="data-missing.html" class="sidebar-item active">
-                    <i data-lucide="layout-grid"></i>
-                    <span>Tổng quan</span>
-                </a>
-                <a href="report-missing.html" class="sidebar-item">
-                    <i data-lucide="line-chart"></i>
-                    <span>Báo cáo</span>
-                </a>
-                <a href="doisoat.html" class="sidebar-item">
-                    <i data-lucide="shield-check"></i>
-                    <span>Đối soát</span>
-                </a>
-                <a href="candate.html" class="sidebar-item">
-                    <i data-lucide="bell"></i>
-                    <span>Cảnh báo</span>
-                </a>
-                <a href="#" class="sidebar-item" id="tokenBtn">
-                    <i data-lucide="settings"></i>
-                    <span>Cài đặt</span>
-                </a>
-            </nav>
-            <div class="sidebar-footer">
-                <span class="status-dot"></span>
-                <span class="status-label">Kho Dữ Liệu</span>
-                <span class="status-name">Online</span>
+            <div class="top-nav-tools" role="group" aria-label="Tiện ích">
+                <button class="action-icon-btn xmas-toggle-btn active" id="xmasToggleBtn" title="Bật/Tắt hiệu ứng Giáng Sinh">
+                    <i class='bx bx-gift'></i>
+                </button>
+                <button class="action-icon-btn" onclick="openPageNavigator()" title="Chuyển trang">
+                    <i class='bx bx-layer'></i>
+                </button>
+                <button class="action-icon-btn" id="themeToggle" title="Chế độ sáng/tối">
+                    <i class='bx bx-sun'></i>
+                </button>
             </div>
-        </aside>
+        </nav>
 
         <!-- Main View Area -->
         <main class="main-wrapper">
-            <!-- Decorative Lavender Waves -->
-            <div class="bg-decorative-waves" aria-hidden="true">
-                <svg viewBox="0 0 1000 260" fill="none" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M220 0 C440 75, 620 20, 800 72 C900 105, 965 68, 1000 42 L1000 0 Z" fill="#e5dcfe" opacity="0.55"/>
-                    <path d="M400 0 C560 95, 730 35, 880 108 C940 138, 980 125, 1000 100 L1000 0 Z" fill="#ddd2fc" opacity="0.65"/>
-                    <path d="M600 0 C710 62, 840 38, 945 82 L1000 68 L1000 0 Z" fill="#cfbdfb" opacity="0.5"/>
-                </svg>
-            </div>
-
             <div class="content-layer">
                 <header class="header-top">
                     <div class="header-title-section">
                         <h1>Data Missing Tính Lệch</h1>
-                        <div class="header-subtitle-section">
-                            <span>Tổng hợp dữ liệu theo thời gian thực</span>
-                            <span class="header-sync-dot"></span>
-                            <span id="syncStatusText">Đang đồng bộ</span>
-                        </div>
+                        <div class="header-subtitle-section">Tổng hợp theo thời gian thực · Cập nhật tự động</div>
                     </div>
-                    <div class="header-actions">
-                        <button class="btn-excel" id="exportBtn">
-                            <i class='bx bxs-file-export'></i>
-                            <span>Xuất Excel</span>
-                        </button>
-                        <button class="action-icon-btn xmas-toggle-btn active" id="xmasToggleBtn" title="Bật/Tắt hiệu ứng Giáng Sinh">
-                            <i class='bx bx-gift'></i>
-                        </button>
-                        <button class="action-icon-btn" onclick="openPageNavigator()" title="Chuyển trang">
-                            <i class='bx bx-layer'></i>
-                        </button>
-                        <button class="action-icon-btn" id="themeToggle" title="Chế độ sáng/tối">
-                            <i class='bx bx-moon'></i>
-                        </button>
-                        <button class="btn-refresh-accent" id="refreshBtn">
-                            <i class='bx bx-refresh'></i>
-                            <span>Làm mới dữ liệu</span>
-                        </button>
+                    <div class="header-actions" style="display:flex; gap:12px;">
+                        <button class="btn-excel" id="exportBtn">Xuất Excel</button>
+                        <button class="btn-refresh-accent" id="refreshBtn">Làm mới dữ liệu</button>
                     </div>
                 </header>
 
@@ -945,104 +1345,42 @@
                     </div>
                 </div>
 
-                <!-- 4 Bento Stat Cards -->
-                <div class="dashboard-stats">
-                    <div class="stat-card-custom purple-glow" onclick="openCatModal('all')">
-                        <div class="stat-card-custom-header">
-                            <div class="stat-card-icon-box"><i data-lucide="package"></i></div>
-                            <span class="stat-card-title">Tổng MÃ SKU</span>
+                <!-- Summary Cards (Dark Mode) -->
+                <section class="summary-grid-dark" aria-label="Tóm tắt">
+                    <div class="summary-main-card">
+                        <div class="donut-ring-dark" onclick="openCatModal('all')" title="Tổng mã SKU">
+                            <div class="donut-inner-dark">
+                                <span class="donut-inner-val" id="statTotalSKU">—</span>
+                                <span class="donut-inner-lbl" id="statTotalSKUSub">Tổng mã SKU</span>
+                            </div>
                         </div>
-                        <div class="stat-card-body">
-                            <span class="stat-card-val" id="statTotalSKU">—</span>
-                            <span class="stat-card-subtext" id="statTotalSKUSub">Tất cả sản phẩm</span>
+                        <div class="sub-kpi-missing" onclick="openCatModal('missing')">
+                            <div style="color: #fdba74; font-weight: 600;">Thiếu (Missing)</div>
+                            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px;">
+                                <span id="statMissing" style="font-size: 40px; font-weight: 700; line-height: 1; color: #fb923c;">—</span>
+                                <span id="statMissingSub" style="padding: 3px 10px; border-radius: 99px; background: #4a2c19; color: #fed7aa; font-size: 13px; font-weight: 600;">0%</span>
+                            </div>
+                            <div style="height: 6px; border-radius: 3px; background: #4a2c19;"><div style="width: 26.93%; height: 100%; border-radius: 3px; background: #fb923c;"></div></div>
                         </div>
-                        <div class="stat-card-chart">
-                            <svg viewBox="0 0 110 46" preserveAspectRatio="none" style="width:100%;height:100%;">
-                                <defs>
-                                    <linearGradient id="indigo-grad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="rgba(79, 70, 229, 0.22)" />
-                                        <stop offset="100%" stop-color="rgba(79, 70, 229, 0)" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M0,40 Q18,22 36,30 T70,16 T96,24 T110,12 L110,46 L0,46 Z" fill="url(#indigo-grad)" />
-                                <path d="M0,40 Q18,22 36,30 T70,16 T96,24 T110,12" fill="none" stroke="#4f46e5" stroke-width="2.2" stroke-linecap="round"/>
-                                <circle cx="96" cy="24" r="3" fill="#4f46e5" stroke="#fff" stroke-width="1.5"/>
-                            </svg>
-                        </div>
-                    </div>
-
-                    <div class="stat-card-custom green-glow" onclick="openCatModal('ok')">
-                        <div class="stat-card-custom-header">
-                            <div class="stat-card-icon-box"><i data-lucide="shield-check"></i></div>
-                            <span class="stat-card-title">SKU Khớp Hoàn Toàn</span>
-                        </div>
-                        <div class="stat-card-body">
-                            <span class="stat-card-val" id="statMatched">—</span>
-                            <span class="stat-card-subtext" id="statMatchedSub">0% tổng SKU</span>
-                        </div>
-                        <div class="stat-card-chart">
-                            <svg viewBox="0 0 110 46" preserveAspectRatio="none" style="width:100%;height:100%;">
-                                <defs>
-                                    <linearGradient id="green-grad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="rgba(16, 185, 129, 0.24)" />
-                                        <stop offset="100%" stop-color="rgba(16, 185, 129, 0)" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M0,38 Q22,40 42,24 T76,28 T110,10 L110,46 L0,46 Z" fill="url(#green-grad)" />
-                                <path d="M0,38 Q22,40 42,24 T76,28 T110,10" fill="none" stroke="#10b981" stroke-width="2.2" stroke-linecap="round"/>
-                                <circle cx="76" cy="28" r="3" fill="#10b981" stroke="#fff" stroke-width="1.5"/>
-                            </svg>
+                        <div class="sub-kpi-matched" onclick="openCatModal('ok')">
+                            <div style="color: #6ee7b7; font-weight: 600;">Khớp hoàn toàn</div>
+                            <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px;">
+                                <span id="statMatched" style="font-size: 40px; font-weight: 700; line-height: 1; color: #34d399;">—</span>
+                                <span id="statMatchedSub" style="padding: 3px 10px; border-radius: 99px; background: #17402f; color: #a7f3d0; font-size: 13px; font-weight: 600;">0%</span>
+                            </div>
+                            <div style="height: 6px; border-radius: 3px; background: #17402f;"><div style="width: 72.94%; height: 100%; border-radius: 3px; background: #34d399;"></div></div>
                         </div>
                     </div>
 
-                    <div class="stat-card-custom red-glow" onclick="openCatModal('missing')">
-                        <div class="stat-card-custom-header">
-                            <div class="stat-card-icon-box"><i data-lucide="layers"></i></div>
-                            <span class="stat-card-title">SKU Thiếu (Missing)</span>
+                    <div class="sub-kpi-notout" onclick="openCatModal('not_out')">
+                        <div style="color: #ddd6fe; font-weight: 600;">SKU tìm thấy chưa kiểm</div>
+                        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 8px;">
+                            <span id="statNotOut" style="font-size: 40px; font-weight: 700; line-height: 1; color: #e8ebf4;">—</span>
+                            <span id="statNotOutSub" style="padding: 3px 10px; border-radius: 99px; background: #3b3490; color: #ede9fe; font-size: 13px; font-weight: 600;">0%</span>
                         </div>
-                        <div class="stat-card-body">
-                            <span class="stat-card-val" id="statMissing">—</span>
-                            <span class="stat-card-subtext" id="statMissingSub">0% tổng SKU</span>
-                        </div>
-                        <div class="stat-card-chart">
-                            <svg viewBox="0 0 110 46" preserveAspectRatio="none" style="width:100%;height:100%;">
-                                <defs>
-                                    <linearGradient id="orange-grad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="rgba(249, 115, 22, 0.24)" />
-                                        <stop offset="100%" stop-color="rgba(249, 115, 22, 0)" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M0,36 Q26,38 52,18 T86,28 T110,14 L110,46 L0,46 Z" fill="url(#orange-grad)" />
-                                <path d="M0,36 Q26,38 52,18 T86,28 T110,14" fill="none" stroke="#f97316" stroke-width="2.2" stroke-linecap="round"/>
-                                <circle cx="94" cy="18" r="3.2" fill="#f97316" stroke="#fff" stroke-width="1.5"/>
-                            </svg>
-                        </div>
+                        <div style="height: 6px; border-radius: 3px; background: #3b3490;"><div style="width: 55.99%; height: 100%; border-radius: 3px; background: #a78bfa;"></div></div>
                     </div>
-
-                    <div class="stat-card-custom yellow-glow" onclick="openCatModal('not_out')">
-                        <div class="stat-card-custom-header">
-                            <div class="stat-card-icon-box"><i data-lucide="search"></i></div>
-                            <span class="stat-card-title">SKU Tìm Thấy Chưa Kiểm</span>
-                        </div>
-                        <div class="stat-card-body">
-                            <span class="stat-card-val" id="statNotOut">—</span>
-                            <span class="stat-card-subtext" id="statNotOutSub">0% tổng SKU</span>
-                        </div>
-                        <div class="stat-card-chart">
-                            <svg viewBox="0 0 110 46" preserveAspectRatio="none" style="width:100%;height:100%;">
-                                <defs>
-                                    <linearGradient id="purple-grad" x1="0" y1="0" x2="0" y2="1">
-                                        <stop offset="0%" stop-color="rgba(139, 92, 246, 0.24)" />
-                                        <stop offset="100%" stop-color="rgba(139, 92, 246, 0)" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M0,38 Q18,40 38,24 T70,30 T110,14 L110,46 L0,46 Z" fill="url(#purple-grad)" />
-                                <path d="M0,38 Q18,40 38,24 T70,30 T110,14" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round"/>
-                                <circle cx="88" cy="22" r="3" fill="#8b5cf6" stroke="#fff" stroke-width="1.5"/>
-                            </svg>
-                        </div>
-                    </div>
-                </div>
+                </section>
 
                 <div id="statusBanner" style="display:none;">
                     <div class="banner loading" id="bannerInner">
@@ -1051,24 +1389,125 @@
                     </div>
                 </div>
 
-                <!-- Search / Filter Custom Toolbar -->
-                <div class="toolbar-custom">
-                    <div class="search-container">
-                        <i class='bx bx-search'></i>
-                        <input type="text" class="search-input-custom" id="searchInput" placeholder="Tìm theo SKU, tên sản phẩm..." disabled>
+                <!-- Search / Filter Custom Toolbar + Table -->
+                <div class="table-section-dark">
+                    <div class="toolbar-dark">
+                        <div class="seg-tabs" role="tablist" aria-label="Lọc trạng thái">
+                            <button type="button" class="seg-tab-btn active" onclick="setGapTab('all', this)">Tất cả</button>
+                            <button type="button" class="seg-tab-btn" onclick="setGapTab('missing', this)">Thiếu</button>
+                            <button type="button" class="seg-tab-btn" onclick="setGapTab('ok', this)">Khớp</button>
+                        </div>
+                        <select class="filter-select-custom" id="gapFilter" disabled style="display:none;">
+                            <option value="all">Tất cả (Khớp &amp; Lệch)</option>
+                            <option value="diff">Chỉ hiển thị lệch (Missing/Surplus)</option>
+                            <option value="missing">Chỉ hiển thị Thiếu</option>
+                            <option value="surplus">Chỉ hiển thị Dư</option>
+                            <option value="ok">Chỉ hiển thị Khớp</option>
+                        </select>
+                        <div class="badge-count" id="resultBadge" style="display:none;">Sẵn sàng</div>
+                        <input type="text" class="search-input-dark" id="searchInput" placeholder="Tìm theo SKU, tên sản phẩm..." disabled>
                     </div>
-                    <select class="filter-select-custom" id="gapFilter" disabled>
-                        <option value="all">Tất cả (Khớp &amp; Lệch)</option>
-                        <option value="diff">Chỉ hiển thị lệch (Missing/Surplus)</option>
-                        <option value="missing">Chỉ hiển thị Thiếu</option>
-                        <option value="surplus">Chỉ hiển thị Dư</option>
-                        <option value="ok">Chỉ hiển thị Khớp</option>
-                    </select>
-                    <div class="badge-count" id="resultBadge">Sẵn sàng</div>
-                </div>
+                    <script>
+                        function setGapTab(val, btn) {
+                            document.querySelectorAll('.seg-tab-btn').forEach(b => b.classList.remove('active'));
+                            if (btn) btn.classList.add('active');
+                            const sel = document.getElementById('gapFilter');
+                            if (sel) {
+                                sel.value = val;
+                                sel.dispatchEvent(new Event('change', { bubbles: true }));
+                            }
+                        }
+                        // Sync tab counts & style table rows to match dark-mode progress bar & "Tải lên" button
+                        document.addEventListener('DOMContentLoaded', function() {
+                            const syncCounts = () => {
+                                const total = document.getElementById('statTotalSKU')?.textContent?.trim();
+                                const missing = document.getElementById('statMissing')?.textContent?.trim();
+                                const matched = document.getElementById('statMatched')?.textContent?.trim();
+                                const tabs = document.querySelectorAll('.seg-tab-btn');
+                                if (tabs[0] && total && total !== '—') tabs[0].textContent = 'Tất cả ' + total;
+                                if (tabs[1] && missing && missing !== '—') tabs[1].textContent = 'Thiếu ' + missing;
+                                if (tabs[2] && matched && matched !== '—') tabs[2].textContent = 'Khớp ' + matched;
+                            };
+                            const styleRows = () => {
+                                syncCounts();
+                                const tb = document.getElementById('tableBody');
+                                if (!tb) return;
+                                tb.querySelectorAll('tr').forEach(tr => {
+                                    const tds = tr.querySelectorAll('td');
+                                    if (tds.length < 7) return;
+                                    // Product name color
+                                    tds[2].querySelectorAll('div, span').forEach((el, idx) => {
+                                        if (idx === 0) el.style.color = '#e8ebf4';
+                                    });
+                                    // Column 4 (index 4): Đã kiểm -> Progress bar
+                                    if (!tds[4].dataset.styled) {
+                                        const need = parseInt(tds[3]?.textContent?.trim() || '0', 10) || 0;
+                                        const done = parseInt(tds[4]?.textContent?.trim() || '0', 10) || 0;
+                                        const pct = need > 0 ? Math.min(100, Math.round((done / need) * 100)) : 0;
+                                        tds[4].dataset.styled = '1';
+                                        tds[4].innerHTML = `<div style="display:flex;align-items:center;gap:10px;"><div style="flex:1;height:6px;border-radius:3px;background:#2a3350;overflow:hidden;"><div style="width:${pct}%;height:100%;background:#34d399;border-radius:3px;"></div></div><span style="font-size:12px;color:#a3acc4;">${done}/${need}</span></div>`;
+                                    }
+                                    // Column 5 (index 5): Chưa kiểm -> bold orange number
+                                    if (!tds[5].dataset.styled) {
+                                        tds[5].dataset.styled = '1';
+                                        const raw = tds[5].textContent.trim().replace(/^-/, '');
+                                        tds[5].innerHTML = `<span style="font-size:16px;font-weight:700;color:#fb923c;">${raw}</span>`;
+                                        tds[5].style.textAlign = 'right';
+                                    }
+                                    // Column 6 (index 6): Thao tác -> "Tải lên" button
+                                    const btn = tds[6].querySelector('button');
+                                    if (btn && !btn.dataset.styled) {
+                                        btn.dataset.styled = '1';
+                                        btn.textContent = 'Tải lên';
+                                        btn.style.cssText = 'min-width:76px;height:36px;padding:0 14px;border-radius:8px;border:1px solid #353a78;background:transparent;color:#c7d2fe;font-size:13px;font-weight:500;cursor:pointer;white-space:nowrap;';
+                                    }
+                                });
+                            };
+                            const tb = document.getElementById('tableBody');
+                            if (tb) {
+                                new MutationObserver(styleRows).observe(tb, { childList: true });
+                            }
+                            styleRows();
+                            setInterval(styleRows, 800);
 
-                <!-- Main Table -->
-                <div class="table-custom-wrap">
+                            // Theme toggle (Dark <-> Light)
+                            const themeBtn = document.getElementById('themeToggle');
+                            if (localStorage.getItem('ui_theme_mode') === 'light') {
+                                document.documentElement.classList.add('light-ui');
+                            }
+                            if (themeBtn) {
+                                themeBtn.addEventListener('click', function() {
+                                    const isLight = document.documentElement.classList.toggle('light-ui');
+                                    localStorage.setItem('ui_theme_mode', isLight ? 'light' : 'dark');
+                                });
+                            }
+
+                            // Christmas sound effect (Web Audio API Jingle Bells)
+                            const xmasBtn = document.getElementById('xmasToggleBtn');
+                            if (xmasBtn) {
+                                xmasBtn.addEventListener('click', function() {
+                                    if (!xmasBtn.classList.contains('active')) return;
+                                    try {
+                                        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                                        const notes = [659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 659.25, 783.99, 523.25, 587.33, 659.25];
+                                        const times = [0, 0.2, 0.4, 0.7, 0.9, 1.1, 1.4, 1.6, 1.8, 2.0, 2.2];
+                                        notes.forEach((freq, i) => {
+                                            const osc = ctx.createOscillator();
+                                            const gain = ctx.createGain();
+                                            osc.type = 'sine';
+                                            osc.frequency.value = freq;
+                                            gain.gain.setValueAtTime(0.08, ctx.currentTime + times[i]);
+                                            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + times[i] + 0.18);
+                                            osc.connect(gain);
+                                            gain.connect(ctx.destination);
+                                            osc.start(ctx.currentTime + times[i]);
+                                            osc.stop(ctx.currentTime + times[i] + 0.19);
+                                        });
+                                    } catch (e) {}
+                                });
+                            }
+                        });
+                    </script>
                     <div style="overflow-x: auto; max-height: 60vh;">
                         <table class="table-custom" id="dataTable">
                             <thead>
@@ -1077,8 +1516,8 @@
                                     <th style="width: 68px; text-align: center;"></th>
                                     <th data-col="name" id="thName">SẢN PHẨM / SKU <i class='bx bx-sort-alt-2'></i></th>
                                     <th data-col="sys" id="thSys">CẦN KIỂM <i class='bx bx-sort-alt-2'></i></th>
-                                    <th data-col="act" id="thAct">ĐÃ KIỂM <i class='bx bx-sort-alt-2'></i></th>
-                                    <th data-col="gap" id="thGap">CHƯA KIỂM <i class='bx bx-sort-alt-2'></i></th>
+                                    <th data-col="act" id="thAct" style="width: 190px;">Tiến độ đã kiểm</th>
+                                    <th data-col="gap" id="thGap" style="text-align: right;">Chưa kiểm ↓</th>
                                     <th style="text-align: center; width: 100px;">THAO TÁC</th>
                                 </tr>
                             </thead>

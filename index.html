@@ -1520,8 +1520,10 @@
                                     if (xmasBtn.classList.contains('active')) startXmasLoop();
                                     else stopXmasLoop();
                                 });
-                                // Auto-start on first user interaction if active
+                                // Try auto-starting immediately on page load, with fallback on first interaction
+                                if (xmasBtn.classList.contains('active')) startXmasLoop();
                                 const unlockAudio = () => {
+                                    if (xmasCtx && xmasCtx.state === 'suspended') xmasCtx.resume();
                                     if (xmasBtn.classList.contains('active') && !xmasAudioTimer) startXmasLoop();
                                     document.removeEventListener('click', unlockAudio);
                                     document.removeEventListener('keydown', unlockAudio);

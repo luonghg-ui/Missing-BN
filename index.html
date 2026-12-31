@@ -1721,10 +1721,11 @@
             const canvas = document.getElementById('hnyFireworksCanvas');
             if (!btn || !canvas) return;
             const ctx = canvas.getContext('2d');
+            let rockets = [];
             let particles = [];
             let animId = null;
 
-            const colors = ['#ff4d6d', '#fbbf24', '#34d399', '#38bdf8', '#a78bfa', '#f472b6', '#fb7185'];
+            const colors = ['#ffd700', '#ff4d6d', '#00f5d4', '#ff9e00', '#70e000', '#4cc9f0', '#f72585', '#ffffff'];
 
             function resize() {
                 canvas.width = window.innerWidth;
@@ -1733,78 +1734,116 @@
             resize();
             window.addEventListener('resize', resize);
 
-            function drawStar(x, y, r, color, alpha, rot) {
-                ctx.save();
-                ctx.translate(x, y);
-                ctx.rotate(rot);
-                ctx.globalAlpha = alpha;
-                ctx.fillStyle = color;
-                ctx.beginPath();
-                for (let i = 0; i < 4; i++) {
-                    const angle = (i * Math.PI) / 2;
-                    ctx.lineTo(Math.cos(angle) * r, Math.sin(angle) * r);
-                    ctx.lineTo(Math.cos(angle + Math.PI / 4) * (r * 0.35), Math.sin(angle + Math.PI / 4) * (r * 0.35));
-                }
-                ctx.closePath();
-                ctx.fill();
-                ctx.restore();
+            function rand(min, max) {
+                return Math.random() * (max - min) + min;
             }
 
-            function spawnBurst(originX, originY) {
-                for (let i = 0; i < 90; i++) {
-                    const isStar = Math.random() < 0.35;
-                    const angle = Math.random() * Math.PI * 2;
-                    const speed = 2 + Math.random() * 8;
+            function launchRocket() {
+                const startX = rand(canvas.width * 0.15, canvas.width * 0.85);
+                const targetX = rand(canvas.width * 0.12, canvas.width * 0.88);
+                const targetY = rand(canvas.height * 0.12, canvas.height * 0.45);
+                const angle = Math.atan2(targetY - canvas.height, targetX - startX);
+                const speed = rand(10, 14);
+                rockets.push({
+                    x: startX,
+                    y: canvas.height,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed,
+                    targetY,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    trail: []
+                });
+            }
+
+            function explode(x, y, baseColor) {
+                const count = Math.floor(rand(55, 85));
+                for (let i = 0; i < count; i++) {
+                    const angle = rand(0, Math.PI * 2);
+                    const speed = rand(1.5, 7.5);
                     particles.push({
-                        x: originX + (Math.random() - 0.5) * window.innerWidth * 0.7,
-                        y: originY + Math.random() * 80,
-                        vx: Math.cos(angle) * speed * 0.65,
-                        vy: Math.sin(angle) * speed * 0.45 - 2,
-                        gravity: 0.09 + Math.random() * 0.06,
-                        drag: 0.985,
+                        x,
+                        y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        gravity: 0.065,
+                        drag: 0.972,
                         alpha: 1,
-                        decay: 0.006 + Math.random() * 0.007,
-                        color: colors[Math.floor(Math.random() * colors.length)],
-                        isStar,
-                        w: 6 + Math.random() * 6,
-                        h: 4 + Math.random() * 4,
-                        r: 5 + Math.random() * 5,
-                        rot: Math.random() * Math.PI * 2,
-                        vRot: (Math.random() - 0.5) * 0.18
+                        decay: rand(0.012, 0.022),
+                        size: rand(1.8, 3.4),
+                        color: Math.random() < 0.75 ? baseColor : colors[Math.floor(Math.random() * colors.length)]
                     });
                 }
-                if (!animId) loop();
+            }
+
+            function spawnFireworks(count = 6) {
+                for (let i = 0; i < count; i++) {
+                    setTimeout(() => {
+                        launchRocket();
+                        if (!animId) loop();
+                    }, i * 160);
+                }
             }
 
             function loop() {
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                for (let i = rockets.length - 1; i >= 0; i--) {
+                    const r = rockets[i];
+                    r.trail.push({ x: r.x, y: r.y });
+                    if (r.trail.length > 8) r.trail.shift();
+
+                    r.x += r.vx;
+                    r.y += r.vy;
+                    r.vy += 0.08;
+
+                    if (r.vy >= -1.5 || r.y <= r.targetY) {
+                        explode(r.x, r.y, r.color);
+                        rockets.splice(i, 1);
+                        continue;
+                    }
+
+                    ctx.beginPath();
+                    for (let j = 0; j < r.trail.length; j++) {
+                        const t = r.trail[j];
+                        if (j === 0) ctx.moveTo(t.x, t.y);
+                        else ctx.lineTo(t.x, t.y);
+                    }
+                    ctx.lineTo(r.x, r.y);
+                    ctx.strokeStyle = r.color;
+                    ctx.lineWidth = 2.5;
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.arc(r.x, r.y, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fill();
+                }
+
                 for (let i = particles.length - 1; i >= 0; i--) {
                     const p = particles[i];
                     p.vx *= p.drag;
                     p.vy = p.vy * p.drag + p.gravity;
                     p.x += p.vx;
                     p.y += p.vy;
-                    p.rot += p.vRot;
                     p.alpha -= p.decay;
 
-                    if (p.alpha <= 0 || p.y > canvas.height + 30) {
+                    if (p.alpha <= 0) {
                         particles.splice(i, 1);
                         continue;
                     }
 
-                    if (p.isStar) {
-                        drawStar(p.x, p.y, p.r, p.color, p.alpha, p.rot);
-                    } else {
-                        ctx.save();
-                        ctx.translate(p.x, p.y);
-                        ctx.rotate(p.rot);
-                        ctx.globalAlpha = p.alpha;
-                        ctx.fillStyle = p.color;
-                        ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-                        ctx.restore();
-                    }
+                    ctx.save();
+                    ctx.globalAlpha = p.alpha;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color;
+                    ctx.fill();
+                    ctx.restore();
                 }
-                if (particles.length > 0) {
+
+                if (rockets.length > 0 || particles.length > 0) {
                     animId = requestAnimationFrame(loop);
                 } else {
                     animId = null;
@@ -1813,12 +1852,12 @@
             }
 
             btn.addEventListener('click', () => {
-                spawnBurst(window.innerWidth * 0.5, 90);
+                spawnFireworks(6);
             });
 
             // Tự động bắn pháo hoa mỗi 5 phút (300.000 ms)
             setInterval(() => {
-                spawnBurst(window.innerWidth * 0.5, 90);
+                spawnFireworks(6);
             }, 5 * 60 * 1000);
         })();
     </script>

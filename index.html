@@ -1724,6 +1724,7 @@
             let rockets = [];
             let particles = [];
             let animId = null;
+            let lastTime = 0;
 
             const colors = ['#ffd700', '#ff4d6d', '#00f5d4', '#ff9e00', '#70e000', '#4cc9f0', '#f72585', '#ffffff'];
 
@@ -1756,45 +1757,57 @@
             }
 
             function explode(x, y, baseColor) {
-                const count = Math.floor(rand(55, 85));
+                const count = Math.floor(rand(75, 110));
+                const isDoubleRing = Math.random() < 0.45;
+                const secondaryColor = colors[Math.floor(Math.random() * colors.length)];
+
                 for (let i = 0; i < count; i++) {
                     const angle = rand(0, Math.PI * 2);
-                    const speed = rand(1.5, 7.5);
+                    const isInner = isDoubleRing && i % 3 === 0;
+                    const speed = isInner ? rand(1.8, 4.2) : rand(3.5, 9.2);
                     particles.push({
                         x,
                         y,
                         vx: Math.cos(angle) * speed,
                         vy: Math.sin(angle) * speed,
-                        gravity: 0.065,
-                        drag: 0.972,
+                        gravity: 0.055,
+                        drag: 0.968,
                         alpha: 1,
-                        decay: rand(0.012, 0.022),
-                        size: rand(1.8, 3.4),
-                        color: Math.random() < 0.75 ? baseColor : colors[Math.floor(Math.random() * colors.length)]
+                        decay: rand(0.01, 0.018),
+                        size: isInner ? rand(1.6, 2.6) : rand(2.0, 3.6),
+                        color: isInner ? secondaryColor : (Math.random() < 0.8 ? baseColor : secondaryColor),
+                        trail: [],
+                        twinkle: Math.random() < 0.4
                     });
                 }
             }
 
-            function spawnFireworks(count = 6) {
+            function spawnFireworks(count = 8) {
                 for (let i = 0; i < count; i++) {
                     setTimeout(() => {
                         launchRocket();
-                        if (!animId) loop();
-                    }, i * 160);
+                        if (!animId) {
+                            lastTime = performance.now();
+                            animId = requestAnimationFrame(loop);
+                        }
+                    }, i * 140);
                 }
             }
 
-            function loop() {
+            function loop(now) {
+                const dt = Math.min((now - lastTime) / 16.667, 2.5) || 1;
+                lastTime = now;
+
                 ctx.clearRect(0, 0, canvas.width, canvas.height);
 
                 for (let i = rockets.length - 1; i >= 0; i--) {
                     const r = rockets[i];
                     r.trail.push({ x: r.x, y: r.y });
-                    if (r.trail.length > 8) r.trail.shift();
+                    if (r.trail.length > 6) r.trail.shift();
 
-                    r.x += r.vx;
-                    r.y += r.vy;
-                    r.vy += 0.08;
+                    r.x += r.vx * dt;
+                    r.y += r.vy * dt;
+                    r.vy += 0.08 * dt;
 
                     if (r.vy >= -1.5 || r.y <= r.targetY) {
                         explode(r.x, r.y, r.color);
@@ -1819,29 +1832,45 @@
                     ctx.fill();
                 }
 
+                const dragFactor = Math.pow(0.968, dt);
                 for (let i = particles.length - 1; i >= 0; i--) {
                     const p = particles[i];
-                    p.vx *= p.drag;
-                    p.vy = p.vy * p.drag + p.gravity;
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.alpha -= p.decay;
+                    p.trail.push({ x: p.x, y: p.y });
+                    if (p.trail.length > 4) p.trail.shift();
+
+                    p.vx *= dragFactor;
+                    p.vy = p.vy * dragFactor + p.gravity * dt;
+                    p.x += p.vx * dt;
+                    p.y += p.vy * dt;
+                    p.alpha -= p.decay * dt;
 
                     if (p.alpha <= 0) {
                         particles.splice(i, 1);
                         continue;
                     }
 
-                    ctx.save();
-                    ctx.globalAlpha = p.alpha;
+                    const flicker = p.twinkle && p.alpha < 0.55 ? (Math.random() < 0.3 ? 0.35 : 1) : 1;
+                    ctx.globalAlpha = p.alpha * flicker;
+                    ctx.strokeStyle = p.color;
+                    ctx.lineWidth = p.size * 0.9;
+                    ctx.lineCap = 'round';
+
+                    if (p.trail.length > 1) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.trail[0].x, p.trail[0].y);
+                        for (let j = 1; j < p.trail.length; j++) {
+                            ctx.lineTo(p.trail[j].x, p.trail[j].y);
+                        }
+                        ctx.lineTo(p.x, p.y);
+                        ctx.stroke();
+                    }
+
                     ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                    ctx.fillStyle = p.color;
-                    ctx.shadowBlur = 10;
-                    ctx.shadowColor = p.color;
+                    ctx.arc(p.x, p.y, p.size * 0.65, 0, Math.PI * 2);
+                    ctx.fillStyle = '#ffffff';
                     ctx.fill();
-                    ctx.restore();
                 }
+                ctx.globalAlpha = 1;
 
                 if (rockets.length > 0 || particles.length > 0) {
                     animId = requestAnimationFrame(loop);

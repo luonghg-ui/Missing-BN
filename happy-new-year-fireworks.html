@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year — Hiệu ứng Pháo Hoa</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      overflow: hidden;
+      background: radial-gradient(circle at bottom, #131b3a 0%, #070914 70%, #03040a 100%);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      user-select: none;
+    }
+
+    canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .center-stage {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      padding: 24px;
+    }
+
+    .greeting {
+      font-size: clamp(2rem, 5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(135deg, #fff6cc 0%, #ffd700 45%, #ff8c00 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      text-shadow: 0 0 30px rgba(255, 215, 0, 0.25);
+      opacity: 0;
+      transform: translateY(12px) scale(0.95);
+      transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .greeting.show {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .hny-btn {
+      position: relative;
+      padding: 18px 42px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1a1000;
+      background: linear-gradient(135deg, #ffe259 0%, #ffa751 100%);
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow:
+        0 0 24px rgba(255, 185, 56, 0.45),
+        0 8px 20px rgba(0, 0, 0, 0.45),
+        inset 0 2px 2px rgba(255, 255, 255, 0.65);
+      transition: transform 0.18s ease, box-shadow 0.25s ease, filter 0.2s ease;
+      outline: none;
+    }
+
+    .hny-btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow:
+        0 0 36px rgba(255, 200, 70, 0.75),
+        0 12px 28px rgba(0, 0, 0, 0.5),
+        inset 0 2px 3px rgba(255, 255, 255, 0.8);
+      filter: brightness(1.05);
+    }
+
+    .hny-btn:active {
+      transform: translateY(1px) scale(0.97);
+    }
+
+    .hint {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks"></canvas>
+
+  <div class="center-stage">
+    <h1 id="greeting" class="greeting">🎆 Happy New Year! 🎆</h1>
+    <button id="hnyBtn" class="hny-btn" type="button">
+      ✨ Happy New Year ✨
+    </button>
+    <p class="hint">Nhấn nút để bắn pháo hoa</p>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('fireworks');
+    const ctx = canvas.getContext('2d');
+    const btn = document.getElementById('hnyBtn');
+    const greeting = document.getElementById('greeting');
+
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const rockets = [];
+    const particles = [];
+    const palette = [
+      '#ffd700', '#ff4d6d', '#00f5d4', '#ff9e00',
+      '#70e000', '#4cc9f0', '#f72585', '#ffffff'
+    ];
+
+    function random(min, max) {
+      return Math.random() * (max - min) + min;
+    }
+
+    class Rocket {
+      constructor(startX, targetX, targetY) {
+        this.x = startX;
+        this.y = height;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        const angle = Math.atan2(targetY - this.y, targetX - this.x);
+        const speed = random(9, 13);
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.color = palette[Math.floor(Math.random() * palette.length)];
+        this.trail = [];
+      }
+
+      update() {
+        this.trail.push({ x: this.x, y: this.y });
+        if (this.trail.length > 8) this.trail.shift();
+
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.08; // nhẹ nhàng giảm tốc theo trọng lực
+
+        const reachedTarget = this.vy >= -1.5 || this.y <= this.targetY;
+        if (reachedTarget) {
+          this.explode();
+          return false;
+        }
+        return true;
+      }
+
+      explode() {
+        const count = Math.floor(random(55, 90));
+        for (let i = 0; i < count; i++) {
+          particles.push(new Particle(this.x, this.y, this.color));
+        }
+      }
+
+      draw() {
+        ctx.beginPath();
+        for (let i = 0; i < this.trail.length; i++) {
+          const p = this.trail[i];
+          if (i === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        }
+        ctx.lineTo(this.x, this.y);
+        ctx.strokeStyle = this.color;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+        ctx.fillStyle = '#fff';
+        ctx.fill();
+      }
+    }
+
+    class Particle {
+      constructor(x, y, baseColor) {
+        this.x = x;
+        this.y = y;
+        const angle = random(0, Math.PI * 2);
+        const speed = random(1.5, 7.5);
+        this.vx = Math.cos(angle) * speed;
+        this.vy = Math.sin(angle) * speed;
+        this.alpha = 1;
+        this.decay = random(0.012, 0.022);
+        this.gravity = 0.065;
+        this.drag = 0.975;
+        this.size = random(1.8, 3.6);
+        this.color = Math.random() < 0.75
+          ? baseColor
+          : palette[Math.floor(Math.random() * palette.length)];
+      }
+
+      update() {
+        this.vx *= this.drag;
+        this.vy *= this.drag;
+        this.vy += this.gravity;
+        this.x += this.vx;
+        this.y += this.vy;
+        this.alpha -= this.decay;
+        return this.alpha > 0;
+      }
+
+      draw() {
+        ctx.save();
+        ctx.globalAlpha = Math.max(this.alpha, 0);
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.shadowBlur = 10;
+        ctx.shadowColor = this.color;
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    function launchSalvo(burstCount = 5) {
+      for (let i = 0; i < burstCount; i++) {
+        setTimeout(() => {
+          const startX = random(width * 0.2, width * 0.8);
+          const targetX = random(width * 0.15, width * 0.85);
+          const targetY = random(height * 0.12, height * 0.45);
+          rockets.push(new Rocket(startX, targetX, targetY));
+        }, i * 160);
+      }
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ctx.fillStyle = 'rgba(7, 9, 20, 0.22)';
+      ctx.fillRect(0, 0, width, height);
+
+      for (let i = rockets.length - 1; i >= 0; i--) {
+        if (!rockets[i].update()) {
+          rockets.splice(i, 1);
+        } else {
+          rockets[i].draw();
+        }
+      }
+
+      for (let i = particles.length - 1; i >= 0; i--) {
+        if (!particles[i].update()) {
+          particles.splice(i, 1);
+        } else {
+          particles[i].draw();
+        }
+      }
+    }
+
+    btn.addEventListener('click', () => {
+      greeting.classList.add('show');
+      launchSalvo(6);
+    });
+
+    animate();
+  </script>
+</body>
+</html>
